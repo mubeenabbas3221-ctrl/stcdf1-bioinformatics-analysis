@@ -1,62 +1,114 @@
-StCDF1 Bioinformatics Analysis
-Sequence-level characterization of the Solanum tuberosum CDF1 (cyclic DOF factor 1) gene, as part of an independent plant bioinformatics learning program.
-Research Question
-What are the basic sequence-level properties (composition, coding potential) of the StCDF1 transcript, and how can these be verified computationally from public reference data rather than assumed?
-Background
-CDF1 (Cycling DOF Factor 1) is a transcription factor involved in the regulation of flowering time and tuberization in potato (Solanum tuberosum), acting as a repressor upstream of the StSP6A florigen pathway. Establishing a clean, verified reference sequence is the necessary first step before any downstream comparative or functional analysis (BLAST, alignment, domain analysis).
-Dataset
-Item
-Detail
-Gene
-StCDF1 (LOC102603307)
-Accession
-NM_001318682.1
-Type
-NCBI curated RefSeq mRNA
-Length
-1185 nt
-Protein length
-394 aa
-Source
-NCBI Nucleotide
-Access date
-August 2026
-The NM_ (curated) accession was deliberately chosen over two available XM_ (computationally predicted) transcript variants, based on higher confidence in curated RefSeq annotation.
-Methods
-Sequence retrieval — FASTA sequence obtained directly from the NCBI RefSeq record.
-Completeness verification — confirmed presence of a start codon (ATG) and in-frame stop codon (TGA) at the sequence boundaries.
-GC content — calculated as (G count + C count) / total length × 100, using Python string methods.
-Translation — DNA sequence translated to protein using Biopython's Seq.translate() (standard genetic code), and cross-checked against the NCBI-annotated protein length.
-Tools
-Python 3.14
-Biopython 1.87
-How to Run
-Install Biopython: python -m pip install biopython
-Open StCDF1_analysis_day1to4.py
-Replace the placeholder with the full FASTA sequence from NM_001318682.1 (header line excluded)
-Run the script: python StCDF1_analysis_day1to4.py
-Results
-Metric
-Value
-Sequence length
-1185 nt
-GC content
-≈ 41%
-Translated protein length
-394 aa (matches NCBI annotation)
-Stop codon
-TGA (confirmed)
-Interpretation: The transcript is moderately AT-rich (~59% AT), consistent with typical plant nuclear gene composition. The independently translated protein length exactly matches the NCBI-annotated 394 aa, confirming the retrieved sequence is complete and correctly framed.
-Limitations
-GC content and translation were assessed only at the sequence level; no expression, structural, or functional data are included at this stage.
-Only one of three annotated transcript variants (NM_001318682.1) was analyzed; alternative splice variants (X1, X2) were not characterized.
-Next Steps
-BLAST-based homolog identification across related Solanum and other plant species
-Multiple sequence alignment and phylogenetic placement
-Protein domain/motif analysis (DOF zinc finger domain)
-Reproducibility
-Script: StCDF1_analysis_day1to4.py
-Raw sequence source: NCBI RefSeq NM_001318682.1 (unmodified, publicly available)
-Software versions documented above
-References
-NCBI Nucleotide Database: https://www.ncbi.nlm.nih.gov/nuccore/NM_001318682.1# stcdf1-bioinformatics-analysis
+# StCDF1 Bioinformatics Analysis — Project 1
+
+Sequence-level characterization and comparative analysis of the *Solanum tuberosum* **CDF1** (cyclic DOF factor 1) gene, as part of an independent plant bioinformatics learning program. This repository documents Project 1: **BLAST-based identification and characterization of a plant gene.**
+
+## Research Question
+
+Is StCDF1 conserved across related Solanaceae species, and what does sequence-level comparison reveal about its evolutionary relationships?
+
+## Background
+
+CDF1 (Cycling DOF Factor 1) is a transcription factor regulating flowering time and tuberization in potato, acting upstream of the *StSP6A* florigen pathway. Establishing a verified reference sequence and comparing it against homologs in related species is a foundational step before deeper functional or structural analysis.
+
+## Dataset
+
+**Primary query sequence**
+
+| Item | Detail |
+|---|---|
+| Gene | StCDF1 (LOC102603307) |
+| Accession | NM_001318682.1 |
+| Type | NCBI curated RefSeq mRNA |
+| Length | 1185 nt |
+| Protein length | 394 aa |
+| Source | [NCBI Nucleotide](https://www.ncbi.nlm.nih.gov/nuccore/NM_001318682.1) |
+
+**Homologous sequences identified via BLASTn** (9 total, including query)
+
+| Species | Accession | Annotation status |
+|---|---|---|
+| Solanum tuberosum | NM_001318682.1 | Curated (query) |
+| Solanum stenotomum | XM_049549620.1 | Predicted |
+| Solanum verrucosum | XM_049500893.1 | Predicted |
+| Solanum pennellii | XM_015219065.1 | Predicted |
+| Solanum lycopersicum | XM_004238773.5 | Predicted |
+| Nicotiana tabacum | XM_016586878.2 | Predicted |
+| Nicotiana tomentosiformis | XM_009593616.4 | Predicted |
+| (additional hit) | XM_009760567.2 | Predicted |
+| (additional hit) | XM_019367800.1 | Predicted |
+
+**Note:** all comparative sequences are computationally predicted (`XM_`) RefSeq models, not experimentally curated. This is a stated limitation of the analysis (see below), driven by limited curated annotation outside major crop species.
+
+Access date: August 2026.
+
+## Methods
+
+1. **Sequence retrieval & verification** (Day 1) — FASTA retrieved from NCBI Gene/Nucleotide; completeness confirmed via intact start (ATG) and stop (TGA) codons.
+2. **GC content** (Days 2-3) — calculated in Python from the cleaned sequence.
+3. **Translation** (Day 4) — DNA translated to protein via Biopython `Seq.translate()`, cross-validated against NCBI-annotated protein length (394 aa).
+4. **Homolog identification** (Day 5) — NCBI BLASTn (megablast) run against the nucleotide collection (nr/nt) using NM_001318682.1 as query. Hits filtered to exclude non-transcript records (genomic scaffolds/chromosomes, e.g. `CP_`/`NW_` accessions).
+5. **Multiple sequence alignment** (Day 6) — 9 sequences aligned using Clustal Omega (EBI).
+6. **Preliminary phylogenetic tree** (Day 7) — guide tree generated by Clustal Omega from the alignment; visualized and interpreted for clade structure.
+
+## Tools
+
+- Python 3.14 + Biopython 1.87
+- NCBI BLASTn (megablast)
+- Clustal Omega (EBI Job Dispatcher)
+
+## Files in This Repository
+
+- `StCDF1_analysis_day1to4.py` — sequence retrieval, GC content, translation
+- `StCDF1_alignment.fasta` (or `.aln`) — multiple sequence alignment output
+- `StCDF1_tree.nwk` — guide tree in Newick format
+- `StCDF1_tree.png` — tree visualization
+- `README.md` — this file
+
+## Results
+
+**Sequence-level (Days 1-4)**
+
+| Metric | Value |
+|---|---|
+| Sequence length | 1185 nt |
+| GC content | ≈ 41% |
+| Translated protein length | 394 aa (matches NCBI annotation) |
+
+**BLAST homology (Day 5)**
+Top non-self hit: *Capsicum annuum* CDF1, 90.39% identity, E-value 0.0, matching gene annotation — consistent with orthology within Solanaceae.
+
+**Alignment & tree (Days 6-7)**
+- Conservation begins precisely at the start codon; the 5' region preceding it (likely UTR) shows little to no conservation across species.
+- The guide tree resolves two clades that match known taxonomy exactly: all *Solanum* sequences (including the StCDF1 query) group together, separate from all *Nicotiana* sequences.
+- StCDF1 (NM_001318682.1) is nested within the Solanum clade, consistent with expected phylogenetic placement.
+
+## Interpretation
+
+FACT: StCDF1 shows strong sequence conservation with CDF1 homologs across Solanaceae, concentrated in the coding region rather than the 5' UTR.
+
+INFERENCE: The clade structure supports common ancestry of Solanum and Nicotiana CDF1 genes, with divergence occurring after the two genera split — not direct descent of one species' gene from another's.
+
+## Limitations
+
+- All comparative sequences except the query are computationally predicted (`XM_`), not experimentally curated; conclusions about UTR boundaries in particular should be treated cautiously, as annotated transcription start sites can vary between prediction pipelines independent of true biology.
+- The phylogenetic tree is a Clustal Omega **guide tree**, generated as an intermediate step for alignment — not a statistically supported Maximum Likelihood or Bayesian tree. No bootstrap support values are available. Branch topology should be treated as preliminary.
+- Only one splice variant per species was analyzed; alternative transcript isoforms were not compared.
+
+## Next Steps (Month 2)
+
+- Rebuild the tree using a proper phylogenetic method (IQ-TREE, Maximum Likelihood) with bootstrap support
+- Protein-level domain/motif analysis of the DOF zinc-finger region
+- Structural comparison across orthologs
+
+## Reproducibility
+
+- Query sequence source: NCBI RefSeq NM_001318682.1 (unmodified, publicly available)
+- BLAST search: NCBI BLASTn, nucleotide collection (nr/nt), default megablast parameters
+- Alignment: Clustal Omega, EBI Job Dispatcher, default parameters
+- All raw outputs (alignment, tree) preserved unmodified alongside analysis scripts
+
+## References
+
+- NCBI Nucleotide Database: https://www.ncbi.nlm.nih.gov/nuccore/NM_001318682.1
+- NCBI BLAST: https://blast.ncbi.nlm.nih.gov/Blast.cgi
+- Clustal Omega: https://www.ebi.ac.uk/jdispatcher/msa/clustalo
